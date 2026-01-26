@@ -6,6 +6,8 @@ from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 from tavily import TavilyClient
+from langchain_tavily import TavilySearch
+
 
 tavily = TavilyClient()
 
@@ -31,10 +33,11 @@ llm = ChatGoogleGenerativeAI(
     max_retries=2,
 )
 tools = [search]
+# tools = [TavilySearch()] # no custom tool required
 agent = create_agent(model=llm, tools=tools)
 
 def main():
-    result = agent.invoke({"messages": HumanMessage(content="What's the weather like in Tokyo?")})
+    result = agent.invoke({"messages": HumanMessage(content="search 5 latest job postings for AI engineer or Backend engineer which requires 3~4 years of experience in Bangladesh (remote / hybrid role) from linkedin and list their details.")})
     print(result)
 
 if __name__ == "__main__":
